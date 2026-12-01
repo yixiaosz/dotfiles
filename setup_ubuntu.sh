@@ -36,6 +36,7 @@ APT_PACKAGES=(
     ripgrep
     fd-find
     unzip
+    software-properties-gtk
     # add more packages below this line
 )
 # --------------------------------------------------------------------------

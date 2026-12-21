@@ -204,5 +204,6 @@ Included skills:
 
 - `system-health-check` — I use this skill to conduct read-only health check and log-spam scan for Ubuntu/Debian systemd machines. It detects available tooling and hardware, ranks findings by severity, and writes a dated report for later reference.
 - `opencode-session-cleanup` — I use this skill to list, filter, and delete old OpenCode sessions stored in `opencode.db`, then checkpoint and VACUUM to reclaim disk space. It also sweeps orphaned `tool-output/`, `session_diff/`, and log leftovers under `~/.local/share/opencode`.
+- `cover-letter-tailoring` — I use this skill to turn an informative, generic, detail-heavy, or unfinished cover letter draft (or CV + job description) into a sincere, concise, HR-readable 1-page cover letter tailored to a specific role and organisation, including web research on the organisation and a mandatory second-model naturalness and effectiveness review.
 
 </details>

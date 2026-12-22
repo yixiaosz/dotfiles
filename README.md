@@ -2,7 +2,7 @@
 
 ## Quick setup on a fresh Ubuntu server
 
-I made this `setup_ubuntu.sh` script to bootstrap the whole CLI environment in one go: it updates apt, installs base packages (zsh, vim, git, tmux, btop, etc.), sets up Oh My Zsh + zsh-autosuggestions, installs uv / OpenCode / Neovim via their official installers, symlinks the dotfiles (`zshrc`, `tmux.conf`, `vimrc`, `nvim/`) into place, runs a headless `:Lazy restore`, and switches the login shell to zsh. It prints a plan and asks for confirmation before making any changes.
+I made this `setup_ubuntu.sh` script to bootstrap the whole CLI environment in one go: it updates and upgrades apt packages, installs base packages (zsh, vim, git, tmux, btop, etc., plus symlinking `fdfind` to `fd`), sets up Oh My Zsh + zsh-autosuggestions, installs uv / OpenCode / Neovim via their official installers, symlinks the dotfiles (`zshrc`, `tmux.conf`, `vimrc`, `nvim/`, `skills/`) into place, installs vim-plug and Vim plugins headlessly, runs a headless `:Lazy restore` for Neovim, and switches the login shell to zsh. It prints a plan and asks for confirmation before making any changes.
 
 ```shell
 # Clone the repo to ~/dotfiles (the script expects this exact path)
@@ -92,7 +92,7 @@ You can also add it manually by editing the `.gitconfig` file.
 
 #### Verify the git configuration
 
-If you see the path to the `.gitignore_global` file, such as `Users/[username]/.gitignore_global`, it's successfully configured. 
+If you see the path to the `.gitignore_global` file, such as `/Users/[username]/.gitignore_global`, it's successfully configured.
 
 ```shell
 git config core.excludesfile
@@ -146,15 +146,15 @@ ln -s ~/dotfiles/ghostty/config.linux ~/.config/ghostty/config.linux
 ln -s ~/dotfiles/ghostty/config.macos ~/.config/ghostty/config.macos
 ```
 
-> **Note:** I made the `config.linux` automatically attaches Ghostty to the `main` tmux session, identical session window setup as the `tmux-init` function in `zshrc` does.
+> **Note:** I made `config.linux` automatically attach Ghostty to the `main` tmux session, with the same session window setup as the `tmux-init` function in `zshrc`.
 
 </details>
 <details>
 <summary><h3>Fontconfig</h3></summary>
 
-I use en_US locale but also need to work with Simplified Chinese characters. This `fontconfig/fonts.conf` keeps the English fonts as the default while prioritizing Simplified Chinese Noto CJK fonts over Japanese variants for CJK fallback.
+I use en_US locale but also need to work with Simplified Chinese characters. This `fontconfig/fonts.conf` keeps the English fonts as the default while prioritizing Simplified Chinese Noto CJK fonts over Japanese variants for CJK fallback. It also excludes the ratio separator (`U+2236`) from Noto Sans CJK fonts so clock separators fall back to a narrower non-CJK glyph.
 
-Add "Chinese(simplfied)" at `Settings/System/Region & Language/Manage Installed Languages/Install / Remove Languages...` or just install Noto CJK via apt.
+Add "Chinese (simplified)" at `Settings/System/Region & Language/Manage Installed Languages/Install / Remove Languages...` or just install Noto CJK via apt.
 ```shell
 sudo apt install fonts-noto-cjk
 ```
@@ -203,7 +203,9 @@ ln -s ~/dotfiles/skills ~/.config/opencode/skills
 Included skills:
 
 - `system-health-check` — I use this skill to conduct read-only health check and log-spam scan for Ubuntu/Debian systemd machines. It detects available tooling and hardware, ranks findings by severity, and writes a dated report for later reference.
+- `system-health-check-mac` — I use this skill to conduct a read-only health check and unified-log error/fault scan on macOS (Apple Silicon or Intel, laptop or desktop). It inspects services, storage, memory, power, network, and security posture, ranks findings by severity, and writes a dated maintenance report.
 - `opencode-session-cleanup` — I use this skill to list, filter, and delete old OpenCode sessions stored in `opencode.db`, then checkpoint and VACUUM to reclaim disk space. It also sweeps orphaned `tool-output/`, `session_diff/`, and log leftovers under `~/.local/share/opencode`.
 - `cover-letter-tailoring` — I use this skill to turn an informative, generic, detail-heavy, or unfinished cover letter draft (or CV + job description) into a sincere, concise, HR-readable 1-page cover letter tailored to a specific role and organisation, including web research on the organisation and a mandatory second-model naturalness and effectiveness review.
+- `new-day-new-todo` — I use this skill to check `~/Documents/todo/` for today's todo file (`todo-YYYYMMDD.md`), create it if missing, and copy unchecked items from the latest earlier todo list with leftovers under `Leftovers` (never modifying earlier files, and asking or stopping on uncertainty). It also works headlessly via `~/Documents/todo/new-day-new-todo.sh`.
 
 </details>

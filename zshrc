@@ -21,9 +21,6 @@ elif [[ "$OSTYPE" == "darwin"* ]]; then
     export TERMINAL="ghostty"
 fi
 
-# Path to Kimi Code
-export PATH="$HOME/.kimi-code/bin:$PATH"
-
 # Path to opencode
 export PATH="$HOME/.opencode/bin:$PATH"
 

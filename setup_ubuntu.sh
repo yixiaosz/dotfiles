@@ -137,15 +137,7 @@ else
     curl -LsSf https://astral.sh/uv/install.sh | sh
 fi
 
-# --- 5. kimi-code -----------------------------------------------------------
-# if command -v kimi >/dev/null 2>&1 || [ -x "$HOME/.kimi-code/bin/kimi" ]; then
-#     warn "kimi-code already installed"
-# else
-#     log "Installing kimi-code"
-#     curl -fsSL https://code.kimi.com/kimi-code/install.sh | bash
-# fi
-
-# --- 5b. opencode -----------------------------------------------------------
+# --- 5. opencode -----------------------------------------------------------
 if command -v opencode >/dev/null 2>&1 || [ -x "$HOME/.opencode/bin/opencode" ]; then
     warn "opencode already installed"
 else

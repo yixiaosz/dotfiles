@@ -11,14 +11,15 @@ FINDINGS
   "+18h power-on, wear normalized 94/100 (raw 105) unchanged from
   <date>">.
 - INFO: <noteworthy harmless items>.
-- SSD <dev> SMART <PASSED/FAILED> at <temp>C. <counters, deltas vs
-  previous entry>. <verdict line>.
+- SSD <dev> SMART <PASSED/FAILED (root smartctl) / counters clean or
+  ANOMALOUS per smartd attrlog at <HH:MM> (inferred)> at <temp>C raw.
+  <counters, deltas vs previous entry>. <verdict line>.
 - Battery health <pct>% (<full>/<design> Wh), charge <pct>%;
   "<status>" <explanation vs thresholds>.
 - NOISE: <volume> from <unit> in <N> days, dominated by <source> -
   <covered by benign filters / candidates: ...>.
-- <If no sudo:> Privileged results (<which>) supplied by the user from
-  terminal output.
+- Privileged coverage: <root via sudo -n, pkexec, or user-supplied sudo /
+  inferred from non-root sources (<list, snapshot times>)>.
 
 CAUSE
 - <one or two sentences tying findings together; end with "No disk,

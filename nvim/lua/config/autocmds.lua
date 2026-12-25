@@ -4,8 +4,13 @@ vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
 local function highlights()
     vim.api.nvim_set_hl(0, "SignColumn", { link = "LineNr" })
     vim.api.nvim_set_hl(0, "FoldColumn", { link = "LineNr" })
-    vim.api.nvim_set_hl(0, "NormalFloat", { link = "Normal" })
-    vim.api.nvim_set_hl(0, "Pmenu", { link = "Normal" })
+    -- Separate floating help and completion from the text beneath them.
+    -- The terminal palette is active, so set the 256-color equivalents too.
+    local light = vim.o.background == "light"
+    local popup = { bg = light and "#e4e4e4" or "#3a3a3a", ctermbg = light and 254 or 237 }
+    vim.api.nvim_set_hl(0, "NormalFloat", popup)
+    vim.api.nvim_set_hl(0, "FloatBorder", vim.tbl_extend("force", popup, { fg = "#808080", ctermfg = 244 }))
+    vim.api.nvim_set_hl(0, "Pmenu", { link = "NormalFloat" })
     vim.api.nvim_set_hl(0, "PmenuSel", { reverse = true })
     vim.api.nvim_set_hl(0, "OverLength", { underline = true })
 end

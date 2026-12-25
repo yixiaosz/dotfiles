@@ -13,6 +13,7 @@ vim.opt.cursorline = false
 vim.opt.signcolumn = "auto"
 vim.opt.statuscolumn = ""
 vim.opt.termguicolors = false
+vim.opt.winborder = "rounded"
 vim.opt.pumblend = 0
 vim.opt.smoothscroll = false
 vim.opt.guicursor:append("a:blinkon500-blinkoff500")

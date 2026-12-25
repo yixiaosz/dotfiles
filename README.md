@@ -115,6 +115,35 @@ git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-m
 
 </details>
 <details>
+<summary><h3>TX-02 and Nerd Font icons</h3></summary>
+
+Install TX-02 separately on each desktop. To add the LazyVim icons, run this
+once **on the computer running the terminal**, even when Neovim runs over SSH:
+
+```sh
+bash ~/dotfiles/bin/install-tx02-icons.sh
+```
+
+The script verifies the download and installs only **Symbols Nerd Font Mono**.
+It leaves TX-02 unchanged. You can rerun it after pulling updates.
+
+- **Linux / Alacritty:** The script installs the font under `~/.local/share/fonts/`,
+  links [the TX-02 fallback rule](fontconfig/60-tx-02-symbols.conf) into
+  `~/.config/fontconfig/conf.d/`, and verifies the icon mappings. Requires
+  `curl`, `tar`, `xz` and Fontconfig. Existing `fonts.conf` settings are preserved.
+- **macOS / Alacritty:** The script installs the font under `~/Library/Fonts/`.
+  macOS controls font fallback through Core Text and ignores the Linux rule.
+- **Ghostty:** [Nerd Font icons are built in](https://ghostty.org/docs/config).
+  Keep `font-family = "TX-02"`. The separate installation is usually unnecessary.
+
+Fully quit and reopen the terminal. Each label below should have an icon:
+
+```sh
+printf '󰀫 variable   class  󱄽 snippet\n'
+```
+
+</details>
+<details>
 <summary><h3>Alacritty</h3></summary>
 
 The config lives in `alacritty/alacritty.toml` and imports a theme from the `alacritty/themes/` directory, so both need to be in place.
@@ -173,9 +202,10 @@ fc-cache -f
 <details>
 <summary><h3>Neovim</h3></summary>
 
-The Neovim setup is a LazyVim config with custom functions migrated from `vimrc`. Link the whole `nvim` directory.
+The [Neovim walkthrough](nvim/README.md) covers this LazyVim setup, including project search, Python navigation, and shell commands. Link the whole `nvim` directory.
 
 ```shell
+mkdir -p ~/.config
 ln -s ~/dotfiles/nvim ~/.config/nvim
 ```
 
